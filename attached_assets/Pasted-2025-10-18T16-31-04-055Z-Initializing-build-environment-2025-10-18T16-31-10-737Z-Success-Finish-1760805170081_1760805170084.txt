@@ -1,0 +1,74 @@
+2025-10-18T16:31:04.055Z	Initializing build environment...
+2025-10-18T16:31:10.737Z	Success: Finished initializing build environment
+2025-10-18T16:31:11.124Z	Cloning repository...
+2025-10-18T16:31:14.021Z	Detected the following tools from environment: npm@10.9.2, nodejs@22.16.0
+2025-10-18T16:31:14.023Z	Restoring from dependencies cache
+2025-10-18T16:31:14.024Z	Restoring from build output cache
+2025-10-18T16:31:14.627Z	Installing project dependencies: npm clean-install --progress=false
+2025-10-18T16:31:17.773Z	npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2025-10-18T16:31:26.045Z	npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+2025-10-18T16:31:26.266Z	npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2025-10-18T16:31:26.286Z	npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2025-10-18T16:31:29.814Z	
+2025-10-18T16:31:29.814Z	added 697 packages, and audited 698 packages in 15s
+2025-10-18T16:31:29.814Z	
+2025-10-18T16:31:29.814Z	93 packages are looking for funding
+2025-10-18T16:31:29.814Z	  run `npm fund` for details
+2025-10-18T16:31:29.822Z	
+2025-10-18T16:31:29.823Z	8 vulnerabilities (3 low, 5 moderate)
+2025-10-18T16:31:29.823Z	
+2025-10-18T16:31:29.823Z	To address issues that do not require attention, run:
+2025-10-18T16:31:29.823Z	  npm audit fix
+2025-10-18T16:31:29.823Z	
+2025-10-18T16:31:29.823Z	To address all issues (including breaking changes), run:
+2025-10-18T16:31:29.823Z	  npm audit fix --force
+2025-10-18T16:31:29.823Z	
+2025-10-18T16:31:29.823Z	Run `npm audit` for details.
+2025-10-18T16:31:29.891Z	Executing user build command: npm run build
+2025-10-18T16:31:30.073Z	
+2025-10-18T16:31:30.073Z	> rest-express@1.0.0 build
+2025-10-18T16:31:30.074Z	> esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+2025-10-18T16:31:30.074Z	
+2025-10-18T16:31:30.093Z	
+2025-10-18T16:31:30.093Z	  dist/index.js  158.0kb
+2025-10-18T16:31:30.093Z	
+2025-10-18T16:31:30.093Z	⚡ Done in 12ms
+2025-10-18T16:31:30.099Z	Success: Build command completed
+2025-10-18T16:31:30.100Z	Executing user deploy command: npx wrangler deploy
+2025-10-18T16:31:30.899Z	npm warn exec The following package was not found and will be installed: wrangler@4.43.0
+2025-10-18T16:32:15.787Z	
+2025-10-18T16:32:15.787Z	 ⛅️ wrangler 4.43.0
+2025-10-18T16:32:15.787Z	───────────────────
+2025-10-18T16:32:15.850Z	▲ [WARNING] Multiple environments are defined in the Wrangler configuration file, but no target environment was specified for the deploy command.
+2025-10-18T16:32:15.851Z	
+2025-10-18T16:32:15.851Z	  To avoid unintentional changes to the wrong environment, it is recommended to explicitly specify the target environment using the `-e|--env` flag.
+2025-10-18T16:32:15.851Z	  If your intention is to use the top-level environment of your configuration simply pass an empty string to the flag to target such environment. For example `--env=""`.
+2025-10-18T16:32:15.851Z	
+2025-10-18T16:32:15.851Z	
+2025-10-18T16:32:15.859Z	[custom build] Running: npm run build
+2025-10-18T16:32:16.006Z	[custom build] 
+2025-10-18T16:32:16.006Z	[custom build] > rest-express@1.0.0 build
+2025-10-18T16:32:16.007Z	[custom build] > esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+2025-10-18T16:32:16.007Z	[custom build] 
+2025-10-18T16:32:16.007Z	[custom build] 
+2025-10-18T16:32:16.029Z	[custom build] 
+2025-10-18T16:32:16.029Z	[custom build]   dist/index.js  158.0kb
+2025-10-18T16:32:16.029Z	[custom build] 
+2025-10-18T16:32:16.029Z	[custom build] ⚡ Done in 16ms
+2025-10-18T16:32:16.029Z	[custom build] 
+2025-10-18T16:32:17.976Z	
+2025-10-18T16:32:17.977Z	✘ [ERROR] Build failed with 1 error:
+2025-10-18T16:32:17.978Z	
+2025-10-18T16:32:17.978Z	  ✘ [ERROR] Unexpected external import of "async_hooks", "buffer", "crypto", "events", "fs", "http", "net", "node:buffer", "node:crypto", "node:events", "node:fs/promises", "node:net", "node:perf_hooks", "node:stream", "node:tty", "node:util", "os", "path", "querystring", "stream", "string_decoder", "url", "util", and "zlib".
+2025-10-18T16:32:17.978Z	  Your worker has no default export, which means it is assumed to be a Service Worker format Worker.
+2025-10-18T16:32:17.978Z	  Did you mean to create a ES Module format Worker?
+2025-10-18T16:32:17.978Z	  If so, try adding `export default { ... }` in your entry-point.
+2025-10-18T16:32:17.978Z	  See https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/. [plugin hybrid-nodejs_compat]
+2025-10-18T16:32:17.981Z	  
+2025-10-18T16:32:17.981Z	  
+2025-10-18T16:32:17.981Z	
+2025-10-18T16:32:17.981Z	
+2025-10-18T16:32:17.981Z	
+2025-10-18T16:32:17.982Z	Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+2025-10-18T16:32:17.998Z	🪵  Logs were written to "/opt/buildhome/.config/.wrangler/logs/wrangler-2025-10-18_16-32-15_283.log"
+2025-10-18T16:32:18.040Z	Failed: error occurred while running deploy command
